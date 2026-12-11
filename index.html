@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071812">
+  <title>Mycelium Abacus</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🍄 MYCELIUM ABACUS</h1>
+    <p>Balance the fungal network before the ledger locks!</p>
+  </header>
+
+  <section class="hud" aria-label="Game status">
+    <span id="level">Level: 1 / 5</span>
+    <span id="timer">Time: 60s</span>
+    <span id="moves">Moves: 0</span>
+    <span id="progress">Unlocked: 1 / 5</span>
+  </section>
+
+  <main>
+    <div class="level-row">
+      <label for="levelSelect">Choose level</label>
+      <select id="levelSelect" aria-label="Choose unlocked level">
+        <option value="0">Level 1</option>
+      </select>
+      <span class="hint">Select a bead, then choose its destination column.</span>
+    </div>
+    <canvas id="game" width="850" height="500" tabindex="0"
+      aria-label="Mycelium Abacus puzzle game. Select a bead and move it to another column."></canvas>
+    <p id="message" role="status" aria-live="polite">Select a bead, then click another column to move it.</p>
+    <div class="controls">
+      <button id="restartBtn">↻ Restart</button>
+      <button id="pauseBtn" aria-pressed="false">Ⅱ Pause</button>
+      <button id="nextBtn" disabled>Next Level →</button>
+      <button id="soundBtn" aria-pressed="true">Sound: On</button>
+    </div>
+  </main>
+
+  <footer>
+    Controls: Click a bead, then click a destination column. Keyboard: select a bead and use ← / →.
+    Press Esc to cancel. Spore columns shift over time; EMP pulses temporarily lock a column.
+  </footer>
+  <script src="game.js"></script>
+</body>
+</html>
